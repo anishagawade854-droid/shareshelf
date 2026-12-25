@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShareShelf - share or resell unused items</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#browse">ShareShelf</a>
+  <nav>
+    <a href="#browse">Browse</a>
+    <a href="#post">Post item</a>
+    <a href="#dashboard">My dashboard</a>
+    <a href="#account" id="accountLink">Log in</a>
+  </nav>
+</header>
+<main>
+  <p id="notice" role="status"></p>
+
+  <section id="browse">
+    <div class="hero">
+      <h1>Give it a second home</h1>
+      <p>Share for free or resell what you no longer use. SDG 12: Responsible Consumption.</p>
+      <div id="stats"></div>
+    </div>
+    <form id="filters">
+      <input name="q" placeholder="Search items or places" aria-label="Search">
+      <select name="category" aria-label="Category"><option value="">All categories</option></select>
+      <select name="type" aria-label="Type">
+        <option value="">Free and for sale</option><option value="free">Free only</option><option value="sale">For sale only</option>
+      </select>
+    </form>
+    <div id="items" class="grid"></div>
+  </section>
+
+  <section id="post">
+    <h2>Post an item</h2>
+    <form id="postForm" class="card form">
+      <label>Title<input name="title" required maxlength="80"></label>
+      <label>Description<textarea name="description" required maxlength="500" rows="3"></textarea></label>
+      <label>Category<select name="category"></select></label>
+      <label>Price in ₹ (0 means free)<input name="price" type="number" min="0" step="1" value="0"></label>
+      <label>Pickup area<input name="location" required maxlength="80"></label>
+      <label>Photo (optional)<input name="photo" type="file" accept="image/*"></label>
+      <button>Post item</button>
+    </form>
+  </section>
+
+  <section id="dashboard">
+    <h2>My dashboard</h2>
+    <h3>Requests for my items</h3><div id="incoming"></div>
+    <h3>My requests</h3><div id="outgoing"></div>
+    <h3>My listings</h3><div id="listings"></div>
+  </section>
+
+  <section id="account">
+    <div class="two">
+      <form id="loginForm" class="card form">
+        <h2>Log in</h2>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Password<input name="password" type="password" required></label>
+        <button>Log in</button>
+      </form>
+      <form id="registerForm" class="card form">
+        <h2>Create account</h2>
+        <label>Name<input name="name" required maxlength="60"></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Password (6+ characters)<input name="password" type="password" minlength="6" required></label>
+        <button>Register</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<dialog id="requestDialog">
+  <form method="dialog" id="requestForm" class="form">
+    <h2 id="requestTitle"></h2>
+    <label>Message to the owner<textarea name="message" rows="3" maxlength="300" required></textarea></label>
+    <button value="send">Send request</button>
+    <button value="cancel" class="secondary" formnovalidate>Cancel</button>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
